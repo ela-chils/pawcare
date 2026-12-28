@@ -5,6 +5,8 @@ import '../core/constants/app_colors.dart';
 import '../services/auth_service.dart';
 import 'welcome_page.dart';
 import 'pet_shop_page.dart';
+import 'grooming_page.dart';
+import 'booking_history_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -27,7 +29,6 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Future<void> loadUserName() async {
     final name = await authService.getUserName();
-
     if (!mounted) return;
 
     setState(() {
@@ -37,7 +38,6 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Future<void> logout() async {
     await authService.logout();
-
     if (!mounted) return;
 
     Navigator.pushAndRemoveUntil(
@@ -57,7 +57,6 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
-  // Membuka halaman Pet Shop
   void openPetShop() {
     Navigator.push(
       context,
@@ -67,12 +66,49 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
+  void openGrooming() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => GroomingPage(),
+      ),
+    );
+  }
+
+  void openBookingHistory() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const BookingHistoryPage(),
+      ),
+    );
+  }
+
+  void onNavigationTap(int index) {
+    setState(() {
+      selectedIndex = index;
+    });
+
+    switch (index) {
+      case 0:
+        // Tetap di halaman dashboard
+        break;
+      case 1:
+        openPetShop();
+        break;
+      case 2:
+        openBookingHistory();
+        break;
+      case 3:
+        showComingSoon('Profil');
+        break;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-
-      // APP BAR
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: const Row(
@@ -112,14 +148,12 @@ class _DashboardPageState extends State<DashboardPage> {
         ],
       ),
 
-      // BODY DASHBOARD
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 10, 20, 25),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // SAPAAN PENGGUNA
               Text(
                 'Halo, $userName! 👋',
                 style: const TextStyle(
@@ -128,9 +162,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   color: AppColors.darkBrown,
                 ),
               ),
-
               const SizedBox(height: 6),
-
               const Text(
                 'Sudahkah kamu merawat hewan kesayanganmu hari ini?',
                 style: TextStyle(
@@ -138,7 +170,6 @@ class _DashboardPageState extends State<DashboardPage> {
                   color: Color(0xFF8B7765),
                 ),
               ),
-
               const SizedBox(height: 22),
 
               // BANNER PROMO
@@ -178,10 +209,6 @@ class _DashboardPageState extends State<DashboardPage> {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.white,
                               foregroundColor: AppColors.primary,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 10,
-                              ),
                             ),
                             child: const Text('Jelajahi'),
                           ),
@@ -200,7 +227,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
               const SizedBox(height: 28),
 
-              // MENU LAYANAN
+              // LAYANAN
               const Text(
                 'Layanan Kami',
                 style: TextStyle(
@@ -209,7 +236,6 @@ class _DashboardPageState extends State<DashboardPage> {
                   color: AppColors.darkBrown,
                 ),
               ),
-
               const SizedBox(height: 15),
 
               GridView.count(
@@ -230,7 +256,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     icon: Icons.content_cut,
                     title: 'Grooming',
                     description: 'Perawatan hewan',
-                    onTap: () => showComingSoon('Grooming'),
+                    onTap: openGrooming,
                   ),
                   _ServiceCard(
                     icon: Icons.health_and_safety_outlined,
@@ -245,6 +271,73 @@ class _DashboardPageState extends State<DashboardPage> {
                     onTap: () => showComingSoon('Konsultasi'),
                   ),
                 ],
+              ),
+
+              const SizedBox(height: 18),
+
+              // RIWAYAT BOOKING
+              Material(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(16),
+                child: InkWell(
+                  onTap: openBookingHistory,
+                  borderRadius: BorderRadius.circular(16),
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: AppColors.softCream,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: AppColors.softCream,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(
+                            Icons.calendar_month,
+                            color: AppColors.primary,
+                            size: 28,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Riwayat Booking',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 15,
+                                  color: AppColors.darkBrown,
+                                ),
+                              ),
+                              SizedBox(height: 5),
+                              Text(
+                                'Lihat jadwal grooming hewanmu',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.text,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Icon(
+                          Icons.arrow_forward_ios,
+                          size: 16,
+                          color: AppColors.primary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
 
               const SizedBox(height: 28),
@@ -272,7 +365,6 @@ class _DashboardPageState extends State<DashboardPage> {
                   ),
                 ],
               ),
-
               const SizedBox(height: 10),
 
               SizedBox(
@@ -306,22 +398,7 @@ class _DashboardPageState extends State<DashboardPage> {
       // BOTTOM NAVIGATION
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
-        onTap: (index) {
-          if (index == 1) {
-            openPetShop();
-            return;
-          }
-
-          setState(() {
-            selectedIndex = 0;
-          });
-
-          if (index != 0) {
-            showComingSoon(
-              ['Beranda', 'Pet Shop', 'Booking', 'Profil'][index],
-            );
-          }
-        },
+        onTap: onNavigationTap,
         type: BottomNavigationBarType.fixed,
         backgroundColor: AppColors.white,
         selectedItemColor: AppColors.primary,
@@ -368,47 +445,44 @@ class _ServiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
+    return Material(
+      color: AppColors.white,
       borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: AppColors.softCream,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.softCream),
           ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              size: 30,
-              color: AppColors.primary,
-            ),
-            const SizedBox(height: 9),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: AppColors.darkBrown,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 30, color: AppColors.primary),
+              const SizedBox(height: 9),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.darkBrown,
+                ),
               ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              description,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 10,
-                color: Color(0xFF8B7765),
+              const SizedBox(height: 4),
+              Text(
+                description,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 10,
+                  color: Color(0xFF8B7765),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -436,9 +510,7 @@ class _ProductCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.softCream,
-        ),
+        border: Border.all(color: AppColors.softCream),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 class AppColors {
@@ -8,4 +7,5 @@ class AppColors {
   static const Color background = Color(0xFFFFF8ED);
   static const Color softCream = Color(0xFFF5E9D5);
   static const Color white = Color(0xFFFFFFFF);
+  static const Color text = Color(0xFF8B7765);
 }
