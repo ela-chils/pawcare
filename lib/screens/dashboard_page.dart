@@ -7,6 +7,7 @@ import 'welcome_page.dart';
 import 'pet_shop_page.dart';
 import 'grooming_page.dart';
 import 'booking_history_page.dart';
+import 'pet_health_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -29,6 +30,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Future<void> loadUserName() async {
     final name = await authService.getUserName();
+
     if (!mounted) return;
 
     setState(() {
@@ -38,6 +40,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Future<void> logout() async {
     await authService.logout();
+
     if (!mounted) return;
 
     Navigator.pushAndRemoveUntil(
@@ -84,6 +87,15 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
+  void openPetHealth() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const PetHealthPage(),
+      ),
+    );
+  }
+
   void onNavigationTap(int index) {
     setState(() {
       selectedIndex = index;
@@ -91,7 +103,6 @@ class _DashboardPageState extends State<DashboardPage> {
 
     switch (index) {
       case 0:
-        // Tetap di halaman dashboard
         break;
       case 1:
         openPetShop();
@@ -262,7 +273,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     icon: Icons.health_and_safety_outlined,
                     title: 'Pet Health',
                     description: 'Catatan kesehatan',
-                    onTap: () => showComingSoon('Pet Health'),
+                    onTap: openPetHealth,
                   ),
                   _ServiceCard(
                     icon: Icons.medical_services_outlined,
@@ -461,7 +472,11 @@ class _ServiceCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 30, color: AppColors.primary),
+              Icon(
+                icon,
+                size: 30,
+                color: AppColors.primary,
+              ),
               const SizedBox(height: 9),
               Text(
                 title,
