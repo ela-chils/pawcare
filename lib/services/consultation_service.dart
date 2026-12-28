@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/consultation_model.dart';
+import 'notification_service.dart';
 
 class ConsultationService {
   static const String _consultationKey = 'pawcare_consultations';
@@ -35,6 +36,18 @@ class ConsultationService {
     consultations.add(consultation);
 
     await _saveConsultations(consultations);
+
+    // Membuat notifikasi otomatis
+    await NotificationService().addNotification(
+      title: 'Permintaan Konsultasi Berhasil',
+      message:
+          'Permintaan konsultasi dengan ${consultation.doctorName} '
+          'untuk ${consultation.petName} berhasil dikirim. '
+          'Jadwal: ${consultation.consultationDate} '
+          'pukul ${consultation.consultationTime}. '
+          'Status: ${consultation.status}.',
+      type: 'consultation',
+    );
   }
 
   Future<void> updateConsultation(

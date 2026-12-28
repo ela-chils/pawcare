@@ -1,6 +1,7 @@
 
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'notification_service.dart';
 
 class BookingService {
   static const String _bookingKey = 'grooming_bookings';
@@ -35,6 +36,15 @@ class BookingService {
     savedBookings.add(jsonEncode(booking));
 
     await prefs.setStringList(_bookingKey, savedBookings);
+
+    // Membuat notifikasi otomatis
+    await NotificationService().addNotification(
+      title: 'Booking Grooming Berhasil',
+      message:
+          'Booking $serviceName untuk $petName berhasil dibuat. '
+          'Jadwal: $date pukul $time. Status: Menunggu.',
+      type: 'booking',
+    );
   }
 
   // Mengambil semua riwayat booking
