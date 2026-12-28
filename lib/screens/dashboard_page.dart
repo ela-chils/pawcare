@@ -8,6 +8,7 @@ import 'pet_shop_page.dart';
 import 'grooming_page.dart';
 import 'booking_history_page.dart';
 import 'pet_health_page.dart';
+import 'consultation_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -92,6 +93,16 @@ class _DashboardPageState extends State<DashboardPage> {
       context,
       MaterialPageRoute(
         builder: (context) => const PetHealthPage(),
+      ),
+    );
+  }
+
+  // NAVIGASI KONSULTASI
+  void openConsultation() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const ConsultationPage(),
       ),
     );
   }
@@ -279,7 +290,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     icon: Icons.medical_services_outlined,
                     title: 'Konsultasi',
                     description: 'Konsultasi dokter',
-                    onTap: () => showComingSoon('Konsultasi'),
+                    onTap: openConsultation,
                   ),
                 ],
               ),
