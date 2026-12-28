@@ -7,7 +7,7 @@ class AuthService {
   static const String _passwordKey = 'user_password';
   static const String _loginKey = 'is_logged_in';
 
-  // Mendaftarkan akun baru
+  // MENDAFTARKAN AKUN BARU
   Future<bool> register({
     required String name,
     required String email,
@@ -28,7 +28,7 @@ class AuthService {
     return true;
   }
 
-  // Login menggunakan akun yang sudah terdaftar
+  // LOGIN
   Future<bool> login({
     required String email,
     required String password,
@@ -46,13 +46,48 @@ class AuthService {
     return false;
   }
 
-  // Mengambil nama pengguna
+  // MENGAMBIL NAMA PENGGUNA
   Future<String?> getUserName() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString(_nameKey);
   }
 
-  // Logout
+  // MENGAMBIL EMAIL PENGGUNA
+  Future<String?> getUserEmail() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_emailKey);
+  }
+
+  // MENGUBAH NAMA PROFIL
+  Future<void> updateUserName(String newName) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_nameKey, newName);
+  }
+
+  // MENGUBAH PASSWORD
+  Future<bool> changePassword({
+    required String oldPassword,
+    required String newPassword,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final savedPassword = prefs.getString(_passwordKey);
+
+    if (savedPassword != oldPassword) {
+      return false;
+    }
+
+    await prefs.setString(_passwordKey, newPassword);
+    return true;
+  }
+
+  // MENGECEK STATUS LOGIN
+  Future<bool> isLoggedIn() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_loginKey) ?? false;
+  }
+
+  // LOGOUT
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_loginKey, false);

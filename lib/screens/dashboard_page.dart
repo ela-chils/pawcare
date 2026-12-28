@@ -9,6 +9,7 @@ import 'grooming_page.dart';
 import 'booking_history_page.dart';
 import 'pet_health_page.dart';
 import 'consultation_page.dart';
+import 'profile_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -61,6 +62,7 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
+  // NAVIGASI PET SHOP
   void openPetShop() {
     Navigator.push(
       context,
@@ -70,6 +72,7 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
+  // NAVIGASI GROOMING
   void openGrooming() {
     Navigator.push(
       context,
@@ -79,6 +82,7 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
+  // NAVIGASI RIWAYAT BOOKING
   void openBookingHistory() {
     Navigator.push(
       context,
@@ -88,6 +92,7 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
+  // NAVIGASI PET HEALTH
   void openPetHealth() {
     Navigator.push(
       context,
@@ -107,6 +112,21 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
+  // NAVIGASI PROFIL
+  void openProfile() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const ProfilePage(),
+      ),
+    );
+
+    if (!mounted) return;
+
+    loadUserName();
+  }
+
+  // BOTTOM NAVIGATION
   void onNavigationTap(int index) {
     setState(() {
       selectedIndex = index;
@@ -122,7 +142,7 @@ class _DashboardPageState extends State<DashboardPage> {
         openBookingHistory();
         break;
       case 3:
-        showComingSoon('Profil');
+        openProfile();
         break;
     }
   }
