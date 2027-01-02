@@ -121,13 +121,7 @@ flutter pub get
 ### 5. Menjalankan Aplikasi Web
 
 ```bash
-flutter run -d chrome --web-port=5001
-```
-
-Kemudian buka browser dan akses:
-
-```text
-http://localhost:5001
+flutter run -d chrome
 ```
 
 ### 6. Menjalankan Aplikasi Android
