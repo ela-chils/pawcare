@@ -165,6 +165,9 @@ Pemilihan warna tersebut bertujuan untuk menciptakan tampilan yang hangat, nyama
 **Framework:** Flutter  
 **Repository GitHub:** https://github.com/ela-chils/pawcare
 
+Link Demo: https://youtu.be/wXg89M-BISA
+Link Laporan: https://drive.google.com/file/d/1-0rQ8MF7vIJ1Hsw4yjwYGblPJAydAxpb/view?usp=sharing
+
 ---
 
 *Dibuat dengan 🤎 dan 🐾 untuk perawatan hewan peliharaan yang lebih mudah.*
